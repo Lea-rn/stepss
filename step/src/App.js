@@ -17,7 +17,14 @@ function App() {
   }
 
   function handleNext() {
-    if (step < 3) setStep(step + 1);
+    if (step < 3) {
+      // setStep(step + 1);
+      // setStep(step + 1);
+      setStep((cur) => cur + 1);
+      // setStep(function (cur) {
+      //   return cur + 1;
+      // });
+    }
 
     /// bad practice ::
     // step = step + 1;
@@ -25,7 +32,7 @@ function App() {
   }
   return (
     <div>
-      <button onClick={() => setIsOpen(!isOpen)} className="close">
+      <button onClick={() => setIsOpen((cur) => !cur)} className="close">
         &times;
       </button>
       {isOpen && (
@@ -43,10 +50,7 @@ function App() {
           <div className="buttons">
             <button
               style={{ backgroundColor: "#7950f2", color: "#fff" }}
-              // onClick={() => alert("previous")}
               onClick={handlePrevious}
-              // onMouseEnter={() => console.log("enter")}
-              // onMouseLeave={() => console.log("leave")}
             >
               Previous
             </button>
